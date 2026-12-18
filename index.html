@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <script>
+        (function () {
+            var loc = window.location;
+            var base = '/';
+            var i;
+
+            if (loc.protocol !== 'file:') {
+                if (/(^|\.)github\.io$/i.test(loc.hostname)) {
+                    var first = loc.pathname.split('/')[1];
+                    base = first ? '/' + first + '/' : '/';
+                }
+
+                window.TW_BASE_PATH = base;
+                document.write('<base href="' + base + '">');
+
+                /* Восстановление глубокой ссылки после редиректа с 404.html (GitHub Pages). */
+                try {
+                    var saved = window.sessionStorage.getItem('tw:redirect');
+                    if (saved) {
+                        window.sessionStorage.removeItem('tw:redirect');
+                        if (saved.charAt(0) !== '/') {
+                            saved = '/' + saved;
+                        }
+                        i = saved.indexOf('?');
+                        var pathOnly = i === -1 ? saved : saved.slice(0, i);
+                        if (base === '/' || pathOnly === base.slice(0, -1) || pathOnly.indexOf(base) === 0) {
+                            window.history.replaceState(null, '', saved);
+                        }
+                    }
+                } catch (error) {
+                    /* sessionStorage может быть недоступен — игнорируем. */
+                }
+            } else {
+                /* При открытии с диска <base> не нужен: относительные пути
+                   считаются от index.html, а роутер переходит на hash-режим. */
+                window.TW_BASE_PATH = '/';
+            }
+
+            /* Ресурсы подключаются после вычисления base, чтобы браузер не запрашивал
+               их по неверному адресу на вложенных маршрутах и в подкаталоге GitHub Pages. */
+            document.write('<link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>');
+            document.write('<link rel="preload" href="assets/fonts/russo-one-cyrillic.woff2" as="font" type="font/woff2" crossorigin>');
+            document.write('<link rel="preload" href="assets/fonts/jetbrains-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>');
+            document.write('<link rel="icon" type="image/png" href="assets/media/favicon.png">');
+            document.write('<link rel="apple-touch-icon" href="assets/media/apple-touch-icon.png">');
+            document.write('<link rel="stylesheet" href="css/fonts.css">');
+            document.write('<link rel="stylesheet" href="css/main.css">');
+
+            var scripts = [
+                'vendor/vue.global.prod.js',
+                'vendor/vue-demi.iife.js',
+                'vendor/vue-router.global.prod.js',
+                'vendor/pinia.iife.prod.js',
+                'js/icons.js',
+                'js/data.js',
+                'js/store.js',
+                'js/components.js',
+                'js/pages.js',
+                'js/app.js'
+            ];
+            for (var s = 0; s < scripts.length; s += 1) {
+                document.write('<script src="' + scripts[s] + '" defer><\/script>');
+            }
+        }());
+    </script>
+    <title>Total War — вики сервера Space Station 14</title>
+    <meta name="description" content="Total War — вики сервера Space Station 14: лор далёкого сектора, роли шести отделов, правила, корпоративный закон и стандартные рабочие процедуры.">
+    <meta name="theme-color" content="#08090d">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Total War — вики сервера Space Station 14">
+    <meta property="og:description" content="Хроники сектора, где сталкиваются несколько враждующих фракций и одна условно нейтральная сторона. Лор, тактика и роли Total War.">
+    <meta property="og:image" content="assets/media/logo.jpg">
+</head>
+<body>
+    <div id="app">
+        <div class="boot" role="status" aria-live="polite">
+            <svg class="boot__logo" viewBox="0 0 100 100" width="88" height="88" role="presentation" aria-hidden="true">
+                <circle cx="50" cy="50" r="45" fill="rgba(8, 9, 13, .65)" stroke="rgba(245, 239, 228, .28)" stroke-width="1.5"/>
+                <path d="M50 15 83 72H17Z" fill="none" stroke="#f5efe4" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="50" cy="52" r="12" fill="none" stroke="#ff8a2e" stroke-width="5"/>
+                <path d="M50 37v30M35 52h30" stroke="#ff8a2e" stroke-width="3"/>
+                <circle cx="50" cy="15" r="4.5" fill="#ff8a2e"/>
+            </svg>
+            <p class="boot__title">TOTAL WAR</p>
+            <p class="boot__sub">ЗАГРУЗКА АРХИВА СЕКТОРА…</p>
+            <span class="boot__bar" aria-hidden="true"></span>
+        </div>
+    </div>
+
+    <noscript>
+        <div class="noscript">
+            <strong>Для работы вики нужен JavaScript.</strong>
+            <p>Включите его в настройках браузера и обновите страницу — без него не получится открыть роли, документы и форму обратной связи.</p>
+        </div>
+    </noscript>
+</body>
+</html>

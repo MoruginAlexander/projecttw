@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08090d">
+    <title>Total War Wiki — переход…</title>
+    <style>
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #08090d;
+            color: #f5efe4;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        .redirect {
+            min-height: 100vh;
+            display: grid;
+            place-content: center;
+            gap: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+        .redirect__code {
+            margin: 0;
+            color: #ff8a2e;
+            font: 600 12px/1.4 Consolas, monospace;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        .redirect__title {
+            margin: 0;
+            font-size: clamp(28px, 6vw, 48px);
+            letter-spacing: 0.04em;
+        }
+        .redirect__text {
+            margin: 0;
+            color: #9da5b1;
+            font-size: 15px;
+        }
+        a {
+            color: #ffb35c;
+        }
+    </style>
+</head>
+<body>
+    <main class="redirect">
+        <p class="redirect__code">TOTAL WAR WIKI // МАРШРУТИЗАЦИЯ</p>
+        <h1 class="redirect__title">Открываем архив сектора…</h1>
+        <p class="redirect__text">Если переход не начался автоматически, <a id="fallback-link" href="/">нажмите сюда</a>.</p>
+    </main>
+    <script>
+        (function () {
+            var loc = window.location;
+            var base = '/';
+            var target = loc.pathname + loc.search + loc.hash;
+
+            if (/(^|\.)github\.io$/i.test(loc.hostname)) {
+                var first = loc.pathname.split('/')[1];
+                base = first ? '/' + first + '/' : '/';
+            }
+
+            try {
+                window.sessionStorage.setItem('tw:redirect', target);
+            } catch (error) {
+                /* ignore */
+            }
+
+            var link = document.getElementById('fallback-link');
+            if (link) {
+                link.setAttribute('href', base);
+            }
+
+            loc.replace(base);
+        }());
+    </script>
+</body>
+</html>
