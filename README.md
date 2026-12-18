@@ -154,6 +154,20 @@ TW.SOCIAL = {
 - **Корневой хостинг / любой статический сервер:** нужен fallback всех маршрутов на `index.html` (как в `serve.py`).
 - **Другой подкаталог на не-github.io домене:** поправьте вычисление `base` в `<head>` у `index.html` и `404.html` (сейчас подкаталог определяется только для `*.github.io`).
 
+### Настройка GitHub Pages
+
+1. Запушьте сайт в ветку `main`.
+2. **Settings → Pages → Build and deployment:** Source — `Deploy from a branch`, Branch — `main`, folder — `/ (root)`.
+3. Сайт появится по адресу `https://<username>.github.io/<repo>/` (для этого репозитория — `https://moruginalexander.github.io/projecttw/`).
+
+В корне лежит `.nojekyll` — он отключает сборку через Jekyll и публикует статические файлы как есть. Папка `source/` добавлена в `.gitignore` и в репозиторий не входит: сайту она не нужна, все используемые файлы лежат в `assets/`.
+
+Если сборка из ветки не запускается, есть запасной вариант — ручной workflow `.github/workflows/pages.yml`:
+
+1. **Settings → Pages → Build and deployment → Source:** выбрать `GitHub Actions`.
+2. **Actions → Deploy static site to Pages → Run workflow**, ветка `main`.
+3. После зелёного запуска ссылка на сайт появится в **Settings → Pages** и в summary workflow.
+
 ## Доступность и детали
 
 - Семантические ориентиры: `header`, `nav`, `main`, `footer`, `section` с `aria-labelledby`, ссылка «К содержимому».
